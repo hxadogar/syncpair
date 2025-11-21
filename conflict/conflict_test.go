@@ -4,15 +4,16 @@ import (
 	"testing"
 
 	"github.com/hxadogar/syncpair/diff"
+	"github.com/hxadogar/syncpair/manifest"
 )
 
 func TestDetect(t *testing.T) {
 	source := []diff.Change{
-		{Path: "a.txt", Kind: diff.Modified},
-		{Path: "b.txt", Kind: diff.Added},
+		{Path: "a.txt", Kind: diff.Modified, Current: &manifest.Entry{Hash: "left"}},
+		{Path: "b.txt", Kind: diff.Added, Current: &manifest.Entry{Hash: "new"}},
 	}
 	target := []diff.Change{
-		{Path: "a.txt", Kind: diff.Modified},
+		{Path: "a.txt", Kind: diff.Modified, Current: &manifest.Entry{Hash: "right"}},
 	}
 
 	conflicts := Detect(source, target)

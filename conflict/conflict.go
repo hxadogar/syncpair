@@ -32,6 +32,10 @@ func Detect(sourceChanges, targetChanges []diff.Change) []Conflict {
 			continue
 		}
 
+		if sameOutcome(sourceChange, targetChange) {
+			continue
+		}
+
 		conflicts = append(conflicts, Conflict{
 			Path:         sourceChange.Path,
 			SourceChange: sourceChange,
@@ -40,4 +44,15 @@ func Detect(sourceChanges, targetChanges []diff.Change) []Conflict {
 	}
 
 	return conflicts
+}
+
+func sameOutcome(sourceChange, targetChange diff.Change) bool {
+	switch {
+	case sourceChange.Current != nil && targetChange.Current != nil:
+		return sourceChange.Current.Hash == targetChange.Current.Hash
+	case sourceChange.Current == nil && targetChange.Current == nil:
+		return true
+	default:
+		return false
+	}
 }
