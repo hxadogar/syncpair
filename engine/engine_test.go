@@ -56,6 +56,31 @@ func TestSyncDetectsConflictOnInitialRun(t *testing.T) {
 	}
 }
 
+func TestSyncKeepBothRenamesTargetVersion(t *testing.T) {
+	source := t.TempDir()
+	target := t.TempDir()
+
+	writeFile(t, filepath.Join(source, "shared.txt"), "left")
+	writeFile(t, filepath.Join(target, "shared.txt"), "right")
+
+	_, err := Sync(Config{
+		SourceDir:  source,
+		TargetDir:  target,
+		OnConflict: conflict.KeepBoth,
+	})
+	if err != nil {
+		t.Fatalf("Sync returned error: %v", err)
+	}
+
+	data, err := os.ReadFile(filepath.Join(source, "shared.target.txt"))
+	if err != nil {
+		t.Fatalf("expected preserved target version: %v", err)
+	}
+	if string(data) != "right" {
+		t.Fatalf("unexpected preserved content: %q", data)
+	}
+}
+
 func writeFile(t *testing.T, path, content string) {
 	t.Helper()
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
