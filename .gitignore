@@ -1,3 +1,4 @@
 .syncpair/
 syncpair
 *.tmp
+dist/

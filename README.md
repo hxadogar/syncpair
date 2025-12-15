@@ -59,6 +59,10 @@ syncpair serve --dir /data --addr :9847
 syncpair status --remote 127.0.0.1:9847
 ```
 
+### Sample ignore file
+
+See [`examples/.syncpairignore`](examples/.syncpairignore) for a small ignore file you can adapt.
+
 ## How it works
 
 1. Recursively scan both directories and hash files.

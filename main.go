@@ -52,6 +52,9 @@ func runSync(args []string) error {
 	if *source == "" || *target == "" {
 		return fmt.Errorf("both --source and --target are required")
 	}
+	if !validConflictStrategy(conflict.Strategy(*onConflict)) {
+		return fmt.Errorf("invalid --on-conflict value: %s", *onConflict)
+	}
 
 	result, err := engine.Sync(engine.Config{
 		SourceDir:  *source,
@@ -159,4 +162,13 @@ func summarizeChanges(changes []diff.Change) map[diff.Kind]int {
 
 func printUsage() {
 	fmt.Println("syncpair <sync|status|serve> [flags]")
+}
+
+func validConflictStrategy(strategy conflict.Strategy) bool {
+	switch strategy {
+	case conflict.Skip, conflict.UseSource, conflict.UseTarget, conflict.KeepBoth:
+		return true
+	default:
+		return false
+	}
 }

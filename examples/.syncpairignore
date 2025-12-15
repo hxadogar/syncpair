@@ -1,0 +1,4 @@
+# skip local build artifacts
+dist/
+*.log
+tmp/
